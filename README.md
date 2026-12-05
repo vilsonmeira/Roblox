@@ -1,23 +1,30 @@
-# Aventura do Davi Gael
+# Aventura do Davi Gael — Roblox
 
-Jogo de aventura/obby para Roblox Studio, criado como ponto de partida para o Davi Gael.
+Projeto Roblox importável pelo Roblox Studio usando Rojo.
 
-## Como abrir
-1. Abra o Roblox Studio e crie uma experiência **Baseplate**.
-2. Em **ServerScriptService**, crie um Script chamado `AventuraDavi.server.lua` e cole o conteúdo de `src/ServerScriptService/AventuraDavi.server.lua`.
-3. Em **StarterPlayer > StarterPlayerScripts**, crie um LocalScript chamado `HUD.client.lua` e cole o conteúdo de `src/StarterPlayer/StarterPlayerScripts/HUD.client.lua`.
-4. Clique em **Play** para testar.
+## Requisitos
+- Roblox Studio instalado.
+- Rojo instalado no computador (CLI) para gerar o arquivo de projeto.
 
-## O que já está incluído
-- Mapa de obby construído automaticamente por script.
-- Plataformas, pontes, obstáculos e lava que devolve o jogador ao último checkpoint.
-- Estrelas colecionáveis e contador de pontos.
-- Checkpoints com ativação visual.
-- Linha de chegada com mensagem de vitória e bônus.
-- HUD com estrelas, etapa e instruções.
+## Gerar o lugar Roblox
+Na pasta raiz deste repositório, execute:
 
-## Personalização
-O personagem usa o avatar Roblox escolhido pelo próprio jogador. Para aproximá-lo da referência enviada, personalize roupas, cabelo e acessórios no Avatar Editor do Roblox; não é necessário publicar a foto pessoal no jogo.
+```bash
+rojo build -o AventuraDaviGael.rbxlx
+```
 
-## Próximas expansões sugeridas
-Novas fases, pets, loja de acessórios, música ambiente e modo cooperativo.
+Abra `AventuraDaviGael.rbxlx` no Roblox Studio e pressione **Play** para testar.
+
+## Estrutura
+- `default.project.json`: mapeia os scripts para os serviços Roblox.
+- `src/ServerScriptService/AventuraDavi.server.lua`: cria o mapa, plataformas, lava, estrelas, checkpoints, placar e chegada.
+- `src/StarterPlayer/StarterPlayerScripts/HUD.client.lua`: cria a interface de estrelas e vitórias.
+
+## Controles
+Use WASD ou as setas para andar, Espaço para pular. No celular, use os controles móveis padrão do Roblox.
+
+## Publicar
+Depois de testar no Studio, use **File > Publish to Roblox** e escolha o nome da experiência. A publicação exige entrar na conta Roblox do criador. O repositório não publica automaticamente uma experiência na plataforma Roblox.
+
+## Observação
+O avatar é o avatar Roblox do jogador. Não enviamos a foto pessoal usada como referência para o jogo.
