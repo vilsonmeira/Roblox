@@ -1,30 +1,18 @@
-# Aventura do Davi Gael — Roblox
+# Aventura do Davi Gael — jogo de navegador
 
-Projeto Roblox importável pelo Roblox Studio usando Rojo.
+Jogo 3D-isométrico estilizado feito em HTML Canvas e JavaScript puro. Não precisa de Roblox Studio, instalação ou conta para jogar.
 
-## Requisitos
-- Roblox Studio instalado.
-- Rojo instalado no computador (CLI) para gerar o arquivo de projeto.
-
-## Gerar o lugar Roblox
-Na pasta raiz deste repositório, execute:
-
-```bash
-rojo build -o AventuraDaviGael.rbxlx
-```
-
-Abra `AventuraDaviGael.rbxlx` no Roblox Studio e pressione **Play** para testar.
-
-## Estrutura
-- `default.project.json`: mapeia os scripts para os serviços Roblox.
-- `src/ServerScriptService/AventuraDavi.server.lua`: cria o mapa, plataformas, lava, estrelas, checkpoints, placar e chegada.
-- `src/StarterPlayer/StarterPlayerScripts/HUD.client.lua`: cria a interface de estrelas e vitórias.
+## Jogar
+Abra `index.html` no navegador ou publique a pasta na Vercel/GitHub Pages.
 
 ## Controles
-Use WASD ou as setas para andar, Espaço para pular. No celular, use os controles móveis padrão do Roblox.
+- Computador: WASD ou setas para andar; Espaço para pular.
+- Celular/tablet: botões direcionais e PULAR na tela.
 
-## Publicar
-Depois de testar no Studio, use **File > Publish to Roblox** e escolha o nome da experiência. A publicação exige entrar na conta Roblox do criador. O repositório não publica automaticamente uma experiência na plataforma Roblox.
+## Recursos
+- Personagem original em estilo cartoon, inspirado nas cores e no visual geral da foto enviada (cabelo castanho, camisa azul e calça cinza), sem copiar a fotografia.
+- Plataformas em perspectiva isométrica.
+- Estrelas colecionáveis, checkpoint, portal de chegada e placar.
+- Layout adaptável para computador e celular.
 
-## Observação
-O avatar é o avatar Roblox do jogador. Não enviamos a foto pessoal usada como referência para o jogo.
+Este é um jogo web independente, não uma experiência hospedada dentro da plataforma Roblox.
