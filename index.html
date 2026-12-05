@@ -1,85 +1,47 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101d35"><title>Aventura do Davi Gael</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#142d42"><title>Aventura do Davi Gael</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bd9ff;touch-action:none}#game{display:block;width:100vw;height:100vh}#top{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}.panel{background:#10213bdc;border:1px solid #ffffff35;border-radius:15px;padding:9px 13px;color:#fff;box-shadow:0 6px 22px #18335435;backdrop-filter:blur(8px)}#brand{font-weight:900;letter-spacing:.3px;color:#ffe66d;font-size:clamp(13px,2.6vw,19px)}#stats{font-size:13px;font-weight:700;margin-top:3px}#help{font-size:12px;max-width:240px;text-align:right;line-height:1.35}#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:#10213beF;color:white;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:5px;pointer-events:auto}.ctrl{border:1px solid #ffffff70;background:#10213bd9;color:#fff;border-radius:14px;font-size:22px;font-weight:900;box-shadow:0 4px 12px #0018;touch-action:none;user-select:none}.ctrl:active{background:#2377c9}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}#actionButtons{display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:auto}#jump{width:70px;height:70px;border-radius:50%;background:#f2a92c;color:#18233a;font-size:14px;pointer-events:auto;border:3px solid #fff8}#flyToggle,#descend{min-width:76px;min-height:42px;padding:7px 10px;border-radius:13px;font-size:12px;background:#147bba;color:white;border:2px solid #ffffff90}#flyToggle.flying{background:#15965b;color:#fff}#descend{background:#58657b}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#10213b55,#10213bcc);padding:24px}#start .box{max-width:440px;text-align:center;background:#10213bf2;border:1px solid #ffffff40;border-radius:24px;padding:25px;color:#fff;box-shadow:0 20px 70px #07152b88}#start h1{margin:0 0 8px;color:#ffe66d;font-size:clamp(24px,6vw,38px)}#start p{line-height:1.5;color:#e4efff}#play{border:0;border-radius:999px;padding:14px 28px;background:#f6b52e;color:#17243a;font-weight:900;font-size:17px}#footer{position:fixed;bottom:6px;left:0;right:0;text-align:center;color:#10213b99;font-size:10px;pointer-events:none}@media(min-width:800px){.pad .ctrl{width:52px;height:52px}#controls{max-width:900px;margin:auto}}
-</style></head>
-<body>
-<canvas id="game" aria-label="Jogo Aventura do Davi Gael"></canvas>
-<div id="top"><div class="panel"><div id="brand">⭐ AVENTURA DO DAVI GAEL</div><div id="stats">⭐ Pontos: 0 / 9　🏆 Vitórias: 0</div></div><div class="panel" id="help">WASD / setas: andar<br>F: ligar/desligar voo<br>Espaço: subir • Shift: descer</div></div>
-<div id="toast"></div>
-<div id="controls"><div class="pad">
-<button class="ctrl up" data-key="ArrowUp">▲</button><button class="ctrl left" data-key="ArrowLeft">◀</button><button class="ctrl down" data-key="ArrowDown">▼</button><button class="ctrl right" data-key="ArrowRight">▶</button>
-</div><div id="actionButtons"><button class="ctrl" id="flyToggle">🪽 VOAR</button><button class="ctrl" id="jump">⬆ SUBIR</button><button class="ctrl" id="descend">⬇ DESCER</button></div></div>
-<div id="footer">Jogo de navegador • feito para Davi Gael</div>
-<div id="start"><div class="box"><h1>AVENTURA DO DAVI GAEL</h1><p>Ajude o aventureiro a atravessar as ilhas, pegar as estrelas e chegar ao portal dourado. Cuidado com a lava!</p><p><b>Andar:</b> WASD ou setas<br><b>Voar:</b> aperte F ou o botão 🪽 VOAR<br><b>No voo:</b> Espaço sobe e Shift desce<br><b>Celular:</b> use os botões na tela</p><button id="play">COMEÇAR A AVENTURA</button></div></div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;font-family:system-ui;background:#8ed0ef}canvas{display:block;width:100vw;height:100vh}
+.panel{background:#10243cdd;color:white;border:1px solid #ffffff55;border-radius:14px;padding:9px 12px;font-weight:800;box-shadow:0 4px 15px #1235}
+#top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:13px}#brand{color:#ffe477}#help{text-align:right;font-size:11px;line-height:1.4}
+#controls{position:fixed;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:5px;pointer-events:auto}.ctrl{background:#142d4be8;color:white;border:1px solid #fff9;border-radius:13px;font-size:22px;font-weight:900;touch-action:none;user-select:none}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}#jump{width:78px;height:78px;border-radius:50%;background:#f5b52f;color:#14243b;border:3px solid white;font-size:14px;font-weight:1000;pointer-events:auto}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#10243c88;padding:20px}#start .box{max-width:430px;background:#10243cf5;color:white;padding:25px;border-radius:24px;text-align:center;border:1px solid #fff6}h1{color:#ffe477;font-size:clamp(25px,6vw,38px);margin:0 0 10px}p{line-height:1.5}#play{border:0;border-radius:99px;background:#f5b52f;padding:14px 24px;font-size:16px;font-weight:900;color:#14243b}#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);background:#10243cf2;color:white;padding:11px 16px;border-radius:13px;font-weight:900;opacity:0;pointer-events:none}
+</style></head><body>
+<canvas id="game"></canvas>
+<div id="top"><div class="panel"><div id="brand">⭐ AVENTURA DO DAVI GAEL</div><div id="stats">⭐ 0 / 8　👢 Botas de salto</div></div><div class="panel" id="help">▲ / W: caminhar<br>← →: desviar<br>ESPAÇO / PULAR: saltar</div></div>
+<div id="toast"></div><div id="controls"><div class="pad"><button class="ctrl up" data-key="ArrowUp">▲</button><button class="ctrl left" data-key="ArrowLeft">◀</button><button class="ctrl down" data-key="ArrowDown">▼</button><button class="ctrl right" data-key="ArrowRight">▶</button></div><button id="jump">👢<br>PULAR</button></div>
+<div id="start"><div class="box"><h1>AVENTURA DO DAVI GAEL</h1><p>Agora a aventura acontece no chão! Caminhe por uma trilha entre montanhas, desvie das pedras e troncos e use as botas especiais para saltar os obstáculos e pegar estrelas.</p><p><b>W ou ▲</b> para andar • <b>← →</b> para desviar • <b>ESPAÇO</b> para pular.</p><button id="play">COMEÇAR A AVENTURA</button></div></div>
 <script>
-(()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const stats=document.getElementById('stats'),toast=document.getElementById('toast'),start=document.getElementById('start');
-let W=innerWidth,H=innerHeight,dpr=1;
-function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-const keys={};let active=false,stars=0,wins=0,lastToast=0,flying=false;
-const platforms=[
-{x:0,z:0,w:12,d:12,h:0,start:true},
-{x:0,z:8,w:8,d:8,h:1},
-{x:5,z:16,w:8,d:8,h:2},
-{x:10,z:24,w:8,d:8,h:2.8,checkpoint:true},
-{x:5,z:32,w:8,d:8,h:3.5},
-{x:0,z:40,w:8,d:8,h:4.3},
-{x:-5,z:48,w:8,d:8,h:5,checkpoint:true},
-{x:0,z:56,w:8,d:8,h:5.8},
-{x:5,z:64,w:8,d:8,h:6.6},
-{x:10,z:72,w:10,d:10,h:7.4,finish:true}
-]
-const player={x:0,z:0,y:0,vx:0,vz:0,vy:0,onGround:true,checkpoint:0,won:false};
-let checkpointPos={x:0,z:0,y:0};
-const collected=new Set();
-const starPositions=platforms.slice(1,10).map((p,i)=>({x:p.x,z:p.z,y:p.h+2.8,id:i}));
-function say(t){toast.textContent=t;toast.style.opacity=1;lastToast=performance.now();setTimeout(()=>{if(performance.now()-lastToast>=1450)toast.style.opacity=0},1500)}
-function project(x,z,y){const scale=Math.min(W/58,H/34,19);const rx=x-player.x,rz=z-player.z,ry=y-player.y;return {x:W*.5+(rx-rz)*scale*.72, y:H*.53+(rx+rz)*scale*.34-ry*scale*.95, s:scale}}
-function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.3;ctx.stroke()}}
-function diamond(x,z,y,w,d,top,side){const a=project(x-w/2,z-d/2,y),b=project(x+w/2,z-d/2,y),c=project(x+w/2,z+d/2,y),e=project(x-w/2,z+d/2,y);const down=project(0,0,y-.65);poly([e,c,{x:c.x,y:c.y+down.y-project(0,0,y).y},{x:e.x,y:e.y+down.y-project(0,0,y).y}],side);poly([b,c,{x:c.x,y:c.y+down.y-project(0,0,y).y},{x:b.x,y:b.y+down.y-project(0,0,y).y}],side);poly([a,b,c,e],top,'#ffffff55')}
-function drawBackground(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#78c9f4');g.addColorStop(.62,'#c5efff');g.addColorStop(1,'#f1f8ff');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<6;i++){const x=((i*191+performance.now()*.008)%(W+180))-80,y=70+(i%3)*65;ctx.fillStyle='#ffffff70';ctx.beginPath();ctx.ellipse(x,y,35,12,0,0,Math.PI*2);ctx.ellipse(x+25,y-6,25,14,0,0,Math.PI*2);ctx.ellipse(x+48,y,30,11,0,0,Math.PI*2);ctx.fill()}}
-function drawPlatform(p){const colors=p.start?['#64bd69','#39884d']:p.finish?['#ffd65b','#bd8a24']:p.checkpoint?['#68e5a1','#32976c']:['#76b9f0','#4479bd'];diamond(p.x,p.z,p.h,p.w,p.d,colors[0],colors[1]);if(p.checkpoint){const q=project(p.x,p.z,p.h+.15);ctx.strokeStyle='#eafff3';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y-3,8,0,Math.PI*2);ctx.stroke()}}
-function drawStar(s){if(collected.has(s.id))return;const q=project(s.x,s.z,s.y);const pulse=1+Math.sin(performance.now()*.006+s.id)*.12;ctx.save();ctx.translate(q.x,q.y);ctx.scale(pulse,pulse);ctx.shadowColor='#ffdf3d';ctx.shadowBlur=18;ctx.fillStyle='#ffdf3d';ctx.strokeStyle='#fff7b5';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?6:14,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
-function drawCharacter(){const q=project(player.x,player.z,player.y);const s=q.s;ctx.save();ctx.translate(q.x,q.y);ctx.scale(s/18,s/18);if(flying){ctx.fillStyle='#e9fbff';ctx.strokeStyle='#65bde9';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-7,-22);ctx.quadraticCurveTo(-24,-38,-22,-12);ctx.quadraticCurveTo(-12,-9,-7,-16);ctx.moveTo(7,-22);ctx.quadraticCurveTo(24,-38,22,-12);ctx.quadraticCurveTo(12,-9,7,-16);ctx.fill();ctx.stroke();}
-ctx.fillStyle='#1d385755';ctx.beginPath();ctx.ellipse(0,4,10,4,0,0,Math.PI*2);ctx.fill();
-// legs and shoes
-ctx.fillStyle='#485364';ctx.beginPath();ctx.roundRect(-7,-9,6,13,2);ctx.roundRect(1,-9,6,13,2);ctx.fill();
-ctx.fillStyle='#171d2a';ctx.beginPath();ctx.ellipse(-4,3,6,3,0,0,Math.PI*2);ctx.ellipse(4,3,6,3,0,0,Math.PI*2);ctx.fill();
-// torso, blue shirt
-ctx.fillStyle='#164d8b';ctx.beginPath();ctx.roundRect(-9,-28,18,20,5);ctx.fill();ctx.fillStyle='#2b79c2';ctx.fillRect(-7,-26,14,13);
-// arms
-ctx.strokeStyle='#e6b18e';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,-24);ctx.lineTo(-12,-12);ctx.moveTo(8,-24);ctx.lineTo(12,-12);ctx.stroke();
-// neck and head
-ctx.fillStyle='#d99c78';ctx.fillRect(-3,-32,6,6);ctx.fillStyle='#e7b38f';ctx.beginPath();ctx.ellipse(0,-39,10,11,0,0,Math.PI*2);ctx.fill();
-// ears
-ctx.beginPath();ctx.arc(-10,-39,3,0,Math.PI*2);ctx.arc(10,-39,3,0,Math.PI*2);ctx.fill();
-// brown hair cap and tufts
-ctx.fillStyle='#633d2e';ctx.beginPath();ctx.arc(0,-43,10,Math.PI,Math.PI*2);ctx.quadraticCurveTo(10,-53,8,-43);ctx.quadraticCurveTo(2,-49,-2,-44);ctx.quadraticCurveTo(-7,-49,-10,-41);ctx.fill();
-// face
-ctx.fillStyle='#30251f';ctx.beginPath();ctx.arc(-3,-39,1.2,0,Math.PI*2);ctx.arc(4,-39,1.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a85c4a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(1,-35,3,.15,Math.PI-.15);ctx.stroke();
-ctx.restore()}
-function draw(){drawBackground();const ordered=[...platforms].sort((a,b)=>(a.x+a.z)-(b.x+b.z));ordered.forEach(drawPlatform);starPositions.forEach(drawStar);
-const portal=project(14,92,9.4);ctx.save();ctx.translate(portal.x,portal.y-10);ctx.strokeStyle='#fff0a1';ctx.lineWidth=5;ctx.shadowColor='#ffcc38';ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(0,-17,18,27,0,0,Math.PI*2);ctx.stroke();ctx.restore();drawCharacter()}
-function move(dt){if(!active)return;const speed=flying?11:8.5;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz+=1;if(keys.ArrowDown||keys.s)dz-=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;const len=Math.hypot(dx,dz)||1;player.vx=dx/len*speed;player.vz=dz/len*speed;player.x+=player.vx*dt;player.z+=player.vz*dt;
-if(flying){let vertical=0;if(keys[' ']||keys.Space||keys.jump)vertical+=1;if(keys.Shift||keys.shift||keys.descend)vertical-=1;player.y=Math.max(-1,Math.min(32,player.y+vertical*12*dt));player.vy=0;player.onGround=false;}
-else{if((keys[' ']||keys.Space||keys.jump)&&player.onGround){player.vy=13.5;player.onGround=false}
-const oldY=player.y;player.vy-=24*dt;player.y+=player.vy*dt;player.onGround=false;
-for(const p of platforms){if(player.x>=p.x-p.w*.48&&player.x<=p.x+p.w*.48&&player.z>=p.z-p.d*.48&&player.z<=p.z+p.d*.48&&oldY>=p.h-.15&&player.y<=p.h&&player.vy<=0){player.y=p.h;player.vy=0;player.onGround=true;if(p.checkpoint&&(checkpointPos.x!==p.x||checkpointPos.z!==p.z)){checkpointPos={x:p.x,z:p.z,y:p.h};player.checkpoint=1;say('Checkpoint salvo!');}if(p.finish&&!player.won){player.won=true;wins++;say('Parabéns, Davi! Você venceu! 🏆');}}}}
-if(player.y < -5 || player.z>92 || Math.abs(player.x)>32){player.x=checkpointPos.x;player.z=checkpointPos.z;player.y=checkpointPos.y+1;player.vy=0;player.onGround=false;say('Ops! Tente novamente.');}
-for(const s of starPositions){const perto=Math.hypot(player.x-s.x,player.z-s.z);const altura=Math.abs(player.y+1.4-s.y);if(!collected.has(s.id)&&perto<4.2&&altura<7.5){collected.add(s.id);stars++;say('⭐ Estrela coletada! +1 ponto')}}
-stats.textContent='⭐ Pontos: '+stars+' / 9　🏆 Vitórias: '+wins+(flying?'　🪽 VOANDO':'');
-}
-let last=performance.now();function loop(now){const dt=Math.min((now-last)/1000,.032);last=now;move(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-function setFlying(value){flying=value;const b=document.getElementById('flyToggle');b.classList.toggle('flying',flying);b.textContent=flying?'🪽 PARAR VOO':'🪽 VOAR';player.vy=0;player.onGround=false;say(flying?'Voo ativado! Espaço sobe e Shift desce.':'Voo desligado.');}document.getElementById('flyToggle').addEventListener('click',()=>setFlying(!flying));document.getElementById('descend').addEventListener('pointerdown',e=>{e.preventDefault();keys.descend=true;document.getElementById('descend').setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>document.getElementById('descend').addEventListener(ev,()=>keys.descend=false));addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'){setFlying(!flying);e.preventDefault();return}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','Shift'].includes(e.key)){keys[e.key]=true;e.preventDefault()}});
-addEventListener('keyup',e=>{keys[e.key]=false});
-document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>keys[k]=false))});
-const jump=document.getElementById('jump');jump.addEventListener('pointerdown',e=>{e.preventDefault();keys.jump=true;jump.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>jump.addEventListener(ev,()=>keys.jump=false));
-document.getElementById('play').addEventListener('click',()=>{active=true;start.style.display='none';say('Boa aventura, Davi!')});
+(()=>{const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stats=document.getElementById('stats'),toast=document.getElementById('toast'),start=document.getElementById('start');let W=innerWidth,H=innerHeight,dpr=1;
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const keys={};let active=false,score=0,wins=0,lastToast=0;const player={x:0,z:0,y:0,vy:0,ground:true,won:false};
+const obstacles=[{x:-2.4,z:13,t:'rock',w:1.5,h:1.5},{x:2.2,z:25,t:'log',w:3,h:1},{x:0,z:38,t:'rock',w:1.8,h:1.8},{x:-2.3,z:51,t:'log',w:3.2,h:1},{x:2.3,z:64,t:'rock',w:1.7,h:1.6},{x:0,z:78,t:'log',w:3.3,h:1}];
+const stars=[8,20,32,45,58,71,85,98].map((z,i)=>({x:[0,2.8,-2.8,2.8,-2.8,2.8,0,0][i],z,got:false}));
+function say(t){toast.textContent=t;toast.style.opacity=1;lastToast=performance.now();setTimeout(()=>{if(performance.now()-lastToast>1300)toast.style.opacity=0},1400)}
+function proj(x,z,y=0){const depth=z-player.z,scale=Math.max(5,Math.min(W/42,H/27,18));const perspective=1/(1+Math.max(-.7,depth)*.012);return{x:W/2+x*scale*.9*perspective,y:H*.58-depth*scale*.40*perspective-y*scale*.95*perspective,s:scale*perspective}}
+function polygon(points,color){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function background(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#65b9e7');g.addColorStop(.55,'#c8eafa');g.addColorStop(1,'#e8f2d6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(let i=0;i<7;i++){let x=i*W/5-W*.12,base=H*.61,peak=H*(.2+(i%3)*.07);ctx.fillStyle=i%2?'#7799a2':'#668895';ctx.beginPath();ctx.moveTo(x-100,base);ctx.lineTo(x+90,peak);ctx.lineTo(x+270,base);ctx.fill();ctx.fillStyle='#f7fcff';ctx.beginPath();ctx.moveTo(x+48,peak+H*.08);ctx.lineTo(x+90,peak);ctx.lineTo(x+138,peak+H*.08);ctx.fill()}
+for(let i=0;i<5;i++){let x=((i*205+performance.now()*.008)%(W+100))-50,y=65+i%3*42;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x,y,35,12,0,0,7);ctx.ellipse(x+25,y-5,24,13,0,0,7);ctx.fill()}}
+function ground(){let a=proj(-7,player.z-5),b=proj(7,player.z-5),c=proj(7,player.z+115),d=proj(-7,player.z+115);polygon([a,b,c,d],'#8dbd69');let l=proj(-4.3,player.z-5),r=proj(4.3,player.z-5),rr=proj(4.3,player.z+115),ll=proj(-4.3,player.z+115);polygon([l,r,rr,ll],'#c9b58c');for(let z=Math.floor(player.z/8)*8-8;z<player.z+112;z+=8){let p=proj(-4.3,z),q=proj(4.3,z);ctx.strokeStyle='#ead9b3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+function drawObstacle(o){let p=proj(o.x,o.z);ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.s/18,p.s/18);if(o.t==='rock'){ctx.fillStyle='#657680';ctx.strokeStyle='#3d505a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-o.w*9,0);ctx.lineTo(-o.w*7,-o.h*10);ctx.lineTo(-o.w*2,-o.h*17);ctx.lineTo(o.w*7,-o.h*12);ctx.lineTo(o.w*9,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#aab9be';ctx.beginPath();ctx.moveTo(-o.w*5,-o.h*10);ctx.lineTo(-o.w*2,-o.h*17);ctx.lineTo(o.w,-o.h*11);ctx.fill()}else{ctx.fillStyle='#80502c';ctx.strokeStyle='#56351f';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-o.w*9,-o.h*7,o.w*18,o.h*7,8);ctx.fill();ctx.stroke();ctx.fillStyle='#d9a267';ctx.beginPath();ctx.ellipse(-o.w*8,-o.h*3,4,o.h*3,0,0,7);ctx.fill()}ctx.restore()}
+function drawStar(s){if(s.got)return;let p=proj(s.x,s.z,2);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(performance.now()*.001);ctx.shadowColor='#ffdf36';ctx.shadowBlur=16;ctx.fillStyle='#ffdf36';ctx.strokeStyle='#fff7b8';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?6:14;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+function character(){let p=proj(player.x,player.z,player.y),s=p.s;ctx.save();ctx.translate(p.x,p.y);ctx.scale(s/18,s/18);ctx.fillStyle='#1d385755';ctx.beginPath();ctx.ellipse(0,5,12,4,0,0,7);ctx.fill();
+// pernas e botas
+ctx.fillStyle='#485364';ctx.beginPath();ctx.roundRect(-7,-12,6,15,2);ctx.roundRect(1,-12,6,15,2);ctx.fill();ctx.fillStyle='#24364c';ctx.beginPath();ctx.roundRect(-9,0,10,7,2);ctx.roundRect(0,0,10,7,2);ctx.fill();ctx.fillStyle='#f5c13d';ctx.fillRect(-8,1,8,2);ctx.fillRect(1,1,8,2);ctx.fillStyle='#171d2a';ctx.fillRect(-10,6,11,3);ctx.fillRect(0,6,11,3);
+// camiseta azul e braços
+ctx.fillStyle='#164d8b';ctx.beginPath();ctx.roundRect(-10,-31,20,23,5);ctx.fill();ctx.fillStyle='#2b79c2';ctx.fillRect(-8,-29,16,15);ctx.strokeStyle='#e6b18e';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-26);ctx.lineTo(-13,-13);ctx.moveTo(9,-26);ctx.lineTo(13,-13);ctx.stroke();
+// cabeça maior, cabelo castanho
+ctx.fillStyle='#d99c78';ctx.fillRect(-3,-37,6,7);ctx.fillStyle='#e7b38f';ctx.beginPath();ctx.ellipse(0,-49,16,18,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(-15,-49,4,0,7);ctx.arc(15,-49,4,0,7);ctx.fill();ctx.fillStyle='#633d2e';ctx.beginPath();ctx.arc(0,-55,16,Math.PI,2*Math.PI);ctx.quadraticCurveTo(17,-69,13,-51);ctx.quadraticCurveTo(4,-63,-3,-54);ctx.quadraticCurveTo(-12,-63,-16,-49);ctx.fill();ctx.fillStyle='#30251f';ctx.beginPath();ctx.arc(-5,-50,1.8,0,7);ctx.arc(6,-50,1.8,0,7);ctx.fill();ctx.strokeStyle='#a85c4a';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(1,-44,4,.15,Math.PI-.15);ctx.stroke();ctx.restore()}
+function draw(){background();ground();obstacles.forEach(drawObstacle);stars.forEach(drawStar);let gate=proj(0,108);ctx.save();ctx.translate(gate.x,gate.y);ctx.strokeStyle='#ffe98b';ctx.lineWidth=5;ctx.shadowColor='#ffcc38';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(0,-18,18,28,0,0,7);ctx.stroke();ctx.restore();character()}
+function move(dt){if(!active)return;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz+=1;if(keys.ArrowDown||keys.s)dz-=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;let n=Math.hypot(dx,dz)||1;player.x+=dx/n*8.5*dt;player.z+=dz/n*8.5*dt;if((keys[' ']||keys.Space||keys.jump)&&player.ground){player.vy=16.5;player.ground=false}player.vy-=27*dt;player.y+=player.vy*dt;if(player.y<=0){player.y=0;player.vy=0;player.ground=true}else player.ground=false;player.x=Math.max(-4.1,Math.min(4.1,player.x));player.z=Math.max(0,player.z);
+for(const o of obstacles){let near=Math.abs(player.z-o.z)<1.3&&Math.abs(player.x-o.x)<o.w*.55+.6;if(near&&player.y<o.h+.2){player.z=o.z-1.4;say('Pule o obstáculo com as botas! 👢')}}
+for(const s of stars){if(!s.got&&Math.hypot(player.x-s.x,player.z-s.z)<2.1&&player.y<4){s.got=true;score++;say('⭐ Estrela coletada!')}}
+if(player.z>108&&!player.won){player.won=true;wins++;say('Parabéns, Davi! Você venceu! 🏆')}stats.textContent='⭐ '+score+' / 8　🏆 '+wins+'　👢 Botas de salto'}
+let last=performance.now();function loop(t){let dt=Math.min((t-last)/1000,.032);last=t;move(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d'].includes(e.key)){keys[e.key]=true;e.preventDefault()}});addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(v=>b.addEventListener(v,()=>keys[k]=false))});
+let jump=document.getElementById('jump');jump.addEventListener('pointerdown',e=>{e.preventDefault();keys.jump=true;jump.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(v=>jump.addEventListener(v,()=>keys.jump=false));
+document.getElementById('play').onclick=()=>{active=true;start.style.display='none';say('Boa aventura, Davi!')};
 })();
 </script></body></html>
