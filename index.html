@@ -24,17 +24,17 @@ function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2)
 addEventListener('resize',resize);resize();
 const keys={};let active=false,stars=0,wins=0,lastToast=0,flying=false;
 const platforms=[
-{x:0,z:0,w:10,d:10,h:0,start:true},
-{x:0,z:11,w:5,d:5,h:1},
-{x:7,z:20,w:5,d:5,h:2},
-{x:14,z:29,w:5,d:5,h:2.8,checkpoint:true},
-{x:7,z:39,w:5,d:5,h:3.5},
-{x:-1,z:49,w:5,d:5,h:4.3},
-{x:-9,z:59,w:5,d:5,h:5,checkpoint:true},
-{x:-2,z:69,w:5,d:5,h:5.8},
-{x:6,z:79,w:5,d:5,h:6.6},
-{x:14,z:89,w:7,d:7,h:7.4,finish:true}
-];
+{x:0,z:0,w:12,d:12,h:0,start:true},
+{x:0,z:8,w:8,d:8,h:1},
+{x:5,z:16,w:8,d:8,h:2},
+{x:10,z:24,w:8,d:8,h:2.8,checkpoint:true},
+{x:5,z:32,w:8,d:8,h:3.5},
+{x:0,z:40,w:8,d:8,h:4.3},
+{x:-5,z:48,w:8,d:8,h:5,checkpoint:true},
+{x:0,z:56,w:8,d:8,h:5.8},
+{x:5,z:64,w:8,d:8,h:6.6},
+{x:10,z:72,w:10,d:10,h:7.4,finish:true}
+]
 const player={x:0,z:0,y:0,vx:0,vz:0,vy:0,onGround:true,checkpoint:0,won:false};
 let checkpointPos={x:0,z:0,y:0};
 const collected=new Set();
@@ -66,12 +66,12 @@ ctx.fillStyle='#30251f';ctx.beginPath();ctx.arc(-3,-39,1.2,0,Math.PI*2);ctx.arc(
 ctx.restore()}
 function draw(){drawBackground();const ordered=[...platforms].sort((a,b)=>(a.x+a.z)-(b.x+b.z));ordered.forEach(drawPlatform);starPositions.forEach(drawStar);
 const portal=project(14,92,9.4);ctx.save();ctx.translate(portal.x,portal.y-10);ctx.strokeStyle='#fff0a1';ctx.lineWidth=5;ctx.shadowColor='#ffcc38';ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(0,-17,18,27,0,0,Math.PI*2);ctx.stroke();ctx.restore();drawCharacter()}
-function move(dt){if(!active)return;const speed=flying?13:16;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz-=1;if(keys.ArrowDown||keys.s)dz+=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;const len=Math.hypot(dx,dz)||1;player.vx=dx/len*speed;player.vz=dz/len*speed;player.x+=player.vx*dt;player.z+=player.vz*dt;
+function move(dt){if(!active)return;const speed=flying?11:8.5;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz-=1;if(keys.ArrowDown||keys.s)dz+=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;const len=Math.hypot(dx,dz)||1;player.vx=dx/len*speed;player.vz=dz/len*speed;player.x+=player.vx*dt;player.z+=player.vz*dt;
 if(flying){let vertical=0;if(keys[' ']||keys.Space||keys.jump)vertical+=1;if(keys.Shift||keys.shift||keys.descend)vertical-=1;player.y=Math.max(-1,Math.min(32,player.y+vertical*12*dt));player.vy=0;player.onGround=false;}
-else{if((keys[' ']||keys.Space||keys.jump)&&player.onGround){player.vy=12.8;player.onGround=false}
-const oldY=player.y;player.vy-=27*dt;player.y+=player.vy*dt;player.onGround=false;
+else{if((keys[' ']||keys.Space||keys.jump)&&player.onGround){player.vy=13.5;player.onGround=false}
+const oldY=player.y;player.vy-=24*dt;player.y+=player.vy*dt;player.onGround=false;
 for(const p of platforms){if(player.x>=p.x-p.w*.48&&player.x<=p.x+p.w*.48&&player.z>=p.z-p.d*.48&&player.z<=p.z+p.d*.48&&oldY>=p.h-.15&&player.y<=p.h&&player.vy<=0){player.y=p.h;player.vy=0;player.onGround=true;if(p.checkpoint&&(checkpointPos.x!==p.x||checkpointPos.z!==p.z)){checkpointPos={x:p.x,z:p.z,y:p.h};player.checkpoint=1;say('Checkpoint salvo!');}if(p.finish&&!player.won){player.won=true;wins++;say('Parabéns, Davi! Você venceu! 🏆');}}}}
-if(player.y < -5 || player.z>112 || Math.abs(player.x)>32){player.x=checkpointPos.x;player.z=checkpointPos.z;player.y=checkpointPos.y+1;player.vy=0;player.onGround=false;say('Ops! Tente novamente.');}
+if(player.y < -5 || player.z>92 || Math.abs(player.x)>32){player.x=checkpointPos.x;player.z=checkpointPos.z;player.y=checkpointPos.y+1;player.vy=0;player.onGround=false;say('Ops! Tente novamente.');}
 for(const s of starPositions){const perto=Math.hypot(player.x-s.x,player.z-s.z);const altura=Math.abs(player.y+1.4-s.y);if(!collected.has(s.id)&&perto<4.2&&altura<7.5){collected.add(s.id);stars++;say('⭐ Estrela coletada! +1 ponto')}}
 stats.textContent='⭐ Pontos: '+stars+' / 9　🏆 Vitórias: '+wins+(flying?'　🪽 VOANDO':'');
 }
