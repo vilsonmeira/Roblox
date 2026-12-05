@@ -66,7 +66,7 @@ ctx.fillStyle='#30251f';ctx.beginPath();ctx.arc(-3,-39,1.2,0,Math.PI*2);ctx.arc(
 ctx.restore()}
 function draw(){drawBackground();const ordered=[...platforms].sort((a,b)=>(a.x+a.z)-(b.x+b.z));ordered.forEach(drawPlatform);starPositions.forEach(drawStar);
 const portal=project(14,92,9.4);ctx.save();ctx.translate(portal.x,portal.y-10);ctx.strokeStyle='#fff0a1';ctx.lineWidth=5;ctx.shadowColor='#ffcc38';ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(0,-17,18,27,0,0,Math.PI*2);ctx.stroke();ctx.restore();drawCharacter()}
-function move(dt){if(!active)return;const speed=flying?11:8.5;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz-=1;if(keys.ArrowDown||keys.s)dz+=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;const len=Math.hypot(dx,dz)||1;player.vx=dx/len*speed;player.vz=dz/len*speed;player.x+=player.vx*dt;player.z+=player.vz*dt;
+function move(dt){if(!active)return;const speed=flying?11:8.5;let dx=0,dz=0;if(keys.ArrowUp||keys.w)dz+=1;if(keys.ArrowDown||keys.s)dz-=1;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;const len=Math.hypot(dx,dz)||1;player.vx=dx/len*speed;player.vz=dz/len*speed;player.x+=player.vx*dt;player.z+=player.vz*dt;
 if(flying){let vertical=0;if(keys[' ']||keys.Space||keys.jump)vertical+=1;if(keys.Shift||keys.shift||keys.descend)vertical-=1;player.y=Math.max(-1,Math.min(32,player.y+vertical*12*dt));player.vy=0;player.onGround=false;}
 else{if((keys[' ']||keys.Space||keys.jump)&&player.onGround){player.vy=13.5;player.onGround=false}
 const oldY=player.y;player.vy-=24*dt;player.y+=player.vy*dt;player.onGround=false;
