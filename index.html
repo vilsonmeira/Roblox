@@ -8,7 +8,7 @@
 </style></head>
 <body>
 <canvas id="game" aria-label="Jogo Aventura do Davi Gael"></canvas>
-<div id="top"><div class="panel"><div id="brand">⭐ AVENTURA DO DAVI GAEL</div><div id="stats">Estrelas: 0 / 9　🏆 Vitórias: 0</div></div><div class="panel" id="help">WASD / setas: andar<br>F: ligar/desligar voo<br>Espaço: subir • Shift: descer</div></div>
+<div id="top"><div class="panel"><div id="brand">⭐ AVENTURA DO DAVI GAEL</div><div id="stats">⭐ Pontos: 0 / 9　🏆 Vitórias: 0</div></div><div class="panel" id="help">WASD / setas: andar<br>F: ligar/desligar voo<br>Espaço: subir • Shift: descer</div></div>
 <div id="toast"></div>
 <div id="controls"><div class="pad">
 <button class="ctrl up" data-key="ArrowUp">▲</button><button class="ctrl left" data-key="ArrowLeft">◀</button><button class="ctrl down" data-key="ArrowDown">▼</button><button class="ctrl right" data-key="ArrowRight">▶</button>
@@ -72,8 +72,8 @@ else{if((keys[' ']||keys.Space||keys.jump)&&player.onGround){player.vy=12.8;play
 const oldY=player.y;player.vy-=27*dt;player.y+=player.vy*dt;player.onGround=false;
 for(const p of platforms){if(player.x>=p.x-p.w*.48&&player.x<=p.x+p.w*.48&&player.z>=p.z-p.d*.48&&player.z<=p.z+p.d*.48&&oldY>=p.h-.15&&player.y<=p.h&&player.vy<=0){player.y=p.h;player.vy=0;player.onGround=true;if(p.checkpoint&&(checkpointPos.x!==p.x||checkpointPos.z!==p.z)){checkpointPos={x:p.x,z:p.z,y:p.h};player.checkpoint=1;say('Checkpoint salvo!');}if(p.finish&&!player.won){player.won=true;wins++;say('Parabéns, Davi! Você venceu! 🏆');}}}}
 if(player.y < -5 || player.z>112 || Math.abs(player.x)>32){player.x=checkpointPos.x;player.z=checkpointPos.z;player.y=checkpointPos.y+1;player.vy=0;player.onGround=false;say('Ops! Tente novamente.');}
-for(const s of starPositions){if(!collected.has(s.id)&&Math.hypot(player.x-s.x,player.z-s.z)<2.1&&Math.abs(player.y+1.4-s.y)<3){collected.add(s.id);stars++;say('⭐ Estrela coletada!')}}
-stats.textContent='Estrelas: '+stars+' / 9　🏆 Vitórias: '+wins+(flying?'　🪽 VOANDO':'');
+for(const s of starPositions){const perto=Math.hypot(player.x-s.x,player.z-s.z);const altura=Math.abs(player.y+1.4-s.y);if(!collected.has(s.id)&&perto<4.2&&altura<7.5){collected.add(s.id);stars++;say('⭐ Estrela coletada! +1 ponto')}}
+stats.textContent='⭐ Pontos: '+stars+' / 9　🏆 Vitórias: '+wins+(flying?'　🪽 VOANDO':'');
 }
 let last=performance.now();function loop(now){const dt=Math.min((now-last)/1000,.032);last=now;move(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function setFlying(value){flying=value;const b=document.getElementById('flyToggle');b.classList.toggle('flying',flying);b.textContent=flying?'🪽 PARAR VOO':'🪽 VOAR';player.vy=0;player.onGround=false;say(flying?'Voo ativado! Espaço sobe e Shift desce.':'Voo desligado.');}document.getElementById('flyToggle').addEventListener('click',()=>setFlying(!flying));document.getElementById('descend').addEventListener('pointerdown',e=>{e.preventDefault();keys.descend=true;document.getElementById('descend').setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>document.getElementById('descend').addEventListener(ev,()=>keys.descend=false));addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'){setFlying(!flying);e.preventDefault();return}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','Shift'].includes(e.key)){keys[e.key]=true;e.preventDefault()}});
